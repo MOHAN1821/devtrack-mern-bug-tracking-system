@@ -3,7 +3,7 @@ import axios from 'axios';
 // Empty base URL in dev (Vite proxy); the Render URL in production.
 export const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 
-const api = axios.create({ baseURL: `${API_URL}/api`, timeout: 20000 });
+const api = axios.create({ baseURL: `${API_URL}/api`, timeout: 90000 });
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('devtrack-token');
@@ -75,3 +75,4 @@ export const notificationsApi = {
 export const dashboardApi = { get: () => get('/dashboard'), activities: (p) => get('/activities', p) };
 
 export default api;
+export const wakeBackend = () => fetch(`${API_URL}/api/health`).catch(() => {});

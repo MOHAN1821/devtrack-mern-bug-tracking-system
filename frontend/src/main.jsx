@@ -6,6 +6,8 @@ import App from './App';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import './index.css';
+import { wakeBackend } from './services/api';
+wakeBackend();
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
