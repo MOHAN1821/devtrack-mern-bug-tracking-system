@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { Bug, CheckSquare, FolderKanban, LayoutDashboard, LogOut, Menu, Moon, Sun, UserCircle, Users, X } from 'lucide-react';
+import { Bug, CheckSquare, FolderKanban, LayoutDashboard, LogOut, Menu, PlusSquare, Moon, Sun, UserCircle, Users, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import NotificationBell from '../components/NotificationBell';
@@ -9,6 +9,7 @@ import { Avatar, Badge } from '../components/ui';
 const links = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/projects', label: 'Projects', icon: FolderKanban },
+  { to: '/projects/new', label: 'Create project', icon: PlusSquare },
   { to: '/bugs', label: 'Bugs', icon: Bug },
   { to: '/tasks', label: 'Tasks', icon: CheckSquare },
   { to: '/team', label: 'Team', icon: Users },

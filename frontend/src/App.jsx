@@ -4,6 +4,7 @@ import AppLayout from './layouts/AppLayout';
 import { Login, Register } from './pages/AuthPages';
 import Dashboard from './pages/Dashboard';
 import Projects from './pages/Projects';
+import NewProject from './pages/NewProject';
 import ProjectDetail from './pages/ProjectDetail';
 import BugDetail from './pages/BugDetail';
 import { BugsPage, Profile, TasksPage, Team } from './pages/SimplePages';
@@ -18,6 +19,7 @@ export default function App() {
         <Route element={<SocketProvider><AppLayout /></SocketProvider>}>
           <Route index element={<Dashboard />} />
           <Route path="projects" element={<Projects />} />
+          <Route path="projects/new" element={<NewProject />} />
           <Route path="projects/:id" element={<ProjectDetail />} />
           <Route path="bugs" element={<BugsPage />} />
           <Route path="bugs/:id" element={<BugDetail />} />

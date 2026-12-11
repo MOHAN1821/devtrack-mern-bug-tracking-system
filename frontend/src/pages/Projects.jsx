@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { CalendarClock, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { errMsg, projectsApi } from '../services/api';
@@ -13,6 +13,7 @@ import { PROJECT_STATUSES, fmtDate, isOverdue, label } from '../utils/format';
 
 export default function Projects() {
   const { isAdmin } = useAuth();
+  const navigate = useNavigate();
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState('');
   const [sort, setSort] = useState('-createdAt');
@@ -34,7 +35,7 @@ export default function Projects() {
   return (
     <div>
       <PageHeader title="Projects" subtitle="Everything your team is building.">
-        {isAdmin && <button className="btn-primary" onClick={() => setEditing('new')}><Plus className="h-4 w-4" />New project</button>}
+        {isAdmin && <button className="btn-primary" onClick={() => navigate('/projects/new')}><Plus className="h-4 w-4" />New project</button>}
       </PageHeader>
       <div className="card mb-4 grid gap-3 p-4 sm:grid-cols-3">
         <div className="relative"><Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" /><input className="input pl-9" placeholder="Search projects…" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search projects" /></div>
@@ -43,7 +44,7 @@ export default function Projects() {
       </div>
 
       {loading && !data ? <PageLoader /> : error ? <ErrorState message={error} onRetry={reload} /> : !data.data.length ? (
-        <EmptyState title="No projects yet" text={isAdmin ? 'Create your first project to get started.' : 'You have not been added to any project yet. Ask an admin to add you.'} action={isAdmin && <button className="btn-primary" onClick={() => setEditing('new')}>Create project</button>} />
+        <EmptyState title="No projects yet" text={isAdmin ? 'Create your first project to get started.' : 'You have not been added to any project yet. Ask an admin to add you.'} action={isAdmin && <button className="btn-primary" onClick={() => navigate('/projects/new')}>Create project</button>} />
       ) : (
         <>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
